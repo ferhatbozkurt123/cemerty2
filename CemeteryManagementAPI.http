@@ -1,0 +1,6 @@
+@CemeteryManagementAPI_HostAddress = http://localhost:5235
+
+GET {{CemeteryManagementAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
