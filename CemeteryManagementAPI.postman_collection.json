@@ -1,0 +1,923 @@
+{
+	"info": {
+		"_postman_id": "cemetery-management-api",
+		"name": "Cemetery Management API",
+		"description": "Complete API collection for Cemetery Management System with JWT Authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+									"    console.log(\"JWT Token saved: \" + jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login to get JWT token. Token is automatically saved to collection variables."
+					},
+					"response": []
+				},
+				{
+					"name": "Register User (Admin Only)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tckn\": \"12345678901\",\n  \"fullName\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password123!\",\n  \"userRole\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user. Requires Admin role. UserRole: 0=Admin, 1=Personnel, 2=Citizen"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Get current authenticated user profile"
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"currentPassword\": \"OldPassword123!\",\n  \"newPassword\": \"NewPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"change-password"
+							]
+						},
+						"description": "Change current user's password"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for login, registration, and user management"
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Get all users (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Get specific user by ID (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tckn\": \"98765432101\",\n  \"fullName\": \"Jane Smith\",\n  \"email\": \"jane.smith@example.com\",\n  \"password\": \"Password123!\",\n  \"userRole\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"description": "Create new user (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fullName\": \"Jane Smith Updated\",\n  \"email\": \"jane.updated@example.com\",\n  \"userRole\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Update user information (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Delete user (Admin only)"
+					},
+					"response": []
+				}
+			],
+			"description": "User management endpoints (Admin only)"
+		},
+		{
+			"name": "Plots",
+			"item": [
+				{
+					"name": "Get All Plots",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plots",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots"
+							]
+						},
+						"description": "Get all cemetery plots"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plot by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plots/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots",
+								"1"
+							]
+						},
+						"description": "Get specific plot by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Available Plots",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plots/available",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots",
+								"available"
+							]
+						},
+						"description": "Get all available plots"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Plots",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/plots/search?blockNumber=A&plotType=1&status=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots",
+								"search"
+							],
+							"query": [
+								{
+									"key": "blockNumber",
+									"value": "A"
+								},
+								{
+									"key": "plotType",
+									"value": "1",
+									"description": "0=Single, 1=Family, 2=Child"
+								},
+								{
+									"key": "status",
+									"value": "0",
+									"description": "0=Available, 1=Reserved, 2=Occupied, 3=Sold"
+								}
+							]
+						},
+						"description": "Search plots by criteria"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Plot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"blockNumber\": \"A\",\n  \"parcelNumber\": \"101\",\n  \"plotType\": 1,\n  \"status\": 0,\n  \"location\": \"North Section, Row 5\",\n  \"size\": \"2x3 meters\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/plots",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots"
+							]
+						},
+						"description": "Create new plot (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plot",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": 1,\n  \"location\": \"North Section, Row 5, Updated\",\n  \"size\": \"2.5x3 meters\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/plots/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"plots",
+								"1"
+							]
+						},
+						"description": "Update plot information (Admin/Personnel only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Cemetery plot management endpoints"
+		},
+		{
+			"name": "Burials",
+			"item": [
+				{
+					"name": "Get All Burials",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/burials",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials"
+							]
+						},
+						"description": "Get all burial records"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Burial by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/burials/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials",
+								"1"
+							]
+						},
+						"description": "Get specific burial record by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Burials",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/burials/search?deceasedName=John&startDate=2024-01-01&endDate=2024-12-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials",
+								"search"
+							],
+							"query": [
+								{
+									"key": "deceasedName",
+									"value": "John"
+								},
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-12-31"
+								}
+							]
+						},
+						"description": "Search burials by criteria"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Burial",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plotID\": 1,\n  \"deceasedName\": \"John Doe\",\n  \"deceasedTCKN\": \"12345678901\",\n  \"dateOfBirth\": \"1950-01-15\",\n  \"dateOfDeath\": \"2024-12-01\",\n  \"burialDate\": \"2024-12-05\",\n  \"nextOfKinID\": 2,\n  \"deathCertificatePath\": \"/documents/death_cert_123.pdf\",\n  \"burialPermitPath\": \"/documents/burial_permit_123.pdf\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/burials",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials"
+							]
+						},
+						"description": "Create new burial record (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Burial",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nextOfKinID\": 3,\n  \"deathCertificatePath\": \"/documents/death_cert_123_updated.pdf\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/burials/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials",
+								"1"
+							]
+						},
+						"description": "Update burial record (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Document",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "documentType",
+									"value": "DeathCertificate",
+									"type": "text",
+									"description": "DeathCertificate or BurialPermit"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/burials/1/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"burials",
+								"1",
+								"upload"
+							]
+						},
+						"description": "Upload document for burial (Admin/Personnel only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Burial record management endpoints"
+		},
+		{
+			"name": "Sales",
+			"item": [
+				{
+					"name": "Get All Sales",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/sales",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sales"
+							]
+						},
+						"description": "Get all plot sales"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Sale by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/sales/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sales",
+								"1"
+							]
+						},
+						"description": "Get specific sale by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sale",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plotID\": 1,\n  \"buyerID\": 2,\n  \"amount\": 15000.00,\n  \"contractPath\": \"/contracts/sale_contract_001.pdf\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sales",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sales"
+							]
+						},
+						"description": "Create new plot sale (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plot Ownership",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/sales/ownership/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sales",
+								"ownership",
+								"1"
+							]
+						},
+						"description": "Get ownership information for a plot"
+					},
+					"response": []
+				}
+			],
+			"description": "Plot sales management endpoints"
+		},
+		{
+			"name": "Maintenance",
+			"item": [
+				{
+					"name": "Get All Maintenance Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/maintenance?status=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"maintenance"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "0",
+									"description": "0=Pending, 1=Started, 2=Completed, 3=Cancelled"
+								}
+							]
+						},
+						"description": "Get all maintenance tasks, optionally filtered by status"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Maintenance Task by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/maintenance/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"maintenance",
+								"1"
+							]
+						},
+						"description": "Get specific maintenance task by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Maintenance Task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plotID\": 1,\n  \"serviceType\": 0,\n  \"description\": \"Regular grass cutting and cleaning\",\n  \"scheduledDate\": \"2024-12-20\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/maintenance",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"maintenance"
+							]
+						},
+						"description": "Create new maintenance task. ServiceType: 0=Cleaning, 1=Repair, 2=Landscaping, 3=Other"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Task to Personnel",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"assignedPersonnelID\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/maintenance/1/assign",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"maintenance",
+								"1",
+								"assign"
+							]
+						},
+						"description": "Assign maintenance task to personnel (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Task Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": 2,\n  \"notes\": \"Task completed successfully\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/maintenance/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"maintenance",
+								"1",
+								"status"
+							]
+						},
+						"description": "Update maintenance task status (Admin/Personnel only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Maintenance task management endpoints"
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Get Inventory Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/reports/inventory",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"inventory"
+							]
+						},
+						"description": "Get plot inventory report (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Burials Yearly Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/reports/burials/yearly?year=2024",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"burials",
+								"yearly"
+							],
+							"query": [
+								{
+									"key": "year",
+									"value": "2024"
+								}
+							]
+						},
+						"description": "Get yearly burials report (Admin/Personnel only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Maintenance Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/reports/maintenance",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"maintenance"
+							]
+						},
+						"description": "Get maintenance tasks report (Admin/Personnel only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Reporting endpoints (Admin/Personnel only)"
+		}
+	]
+}

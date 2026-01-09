@@ -148,3 +148,6 @@
 /Users/ferhatbozkurt/CemeteryManagementAPI/obj/Debug/net8.0/CemeteryManagementAPI.pdb
 /Users/ferhatbozkurt/CemeteryManagementAPI/obj/Debug/net8.0/CemeteryManagementAPI.genruntimeconfig.cache
 /Users/ferhatbozkurt/CemeteryManagementAPI/obj/Debug/net8.0/ref/CemeteryManagementAPI.dll
+/Users/ferhatbozkurt/CemeteryManagementAPI/bin/Debug/net8.0/CemeteryManagementAPI.postman_collection.json
+/Users/ferhatbozkurt/CemeteryManagementAPI/bin/Debug/net8.0/CemeteryManagementAPI.postman_environment.json
+/Users/ferhatbozkurt/CemeteryManagementAPI/obj/Debug/net8.0/CemeteryManagementAPI.sourcelink.json

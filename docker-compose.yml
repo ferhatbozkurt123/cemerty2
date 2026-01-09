@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  cemetery-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cemetery-management-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      # Database connection string - update with your Azure SQL credentials
+      - ConnectionStrings__DefaultConnection=Server=tcp:ferhatbozkurt.database.windows.net,1433;Initial Catalog=mezar;Persist Security Info=False;User ID=ferhat;Password=YOUR_PASSWORD_HERE;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;
+      # JWT Settings
+      - JwtSettings__SecretKey=YourSuperSecretKeyForJWTTokenGenerationThatShouldBeAtLeast32CharactersLongForSecurity
+      - JwtSettings__Issuer=CemeteryManagementAPI
+      - JwtSettings__Audience=CemeteryManagementAPI
+      - JwtSettings__ExpirationMinutes=60
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - cemetery-network
+
+networks:
+  cemetery-network:
+    driver: bridge
+
+volumes:
+  uploads:
