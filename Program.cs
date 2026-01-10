@@ -86,11 +86,9 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Enable Swagger in all environments for Render health checks
+app.UseSwagger();
+app.UseSwaggerUI();
 
 // Add error handling middleware
 app.UseMiddleware<ErrorHandlingMiddleware>();
